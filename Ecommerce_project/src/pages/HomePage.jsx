@@ -1,13 +1,19 @@
 import axios from "axios";
+import { useEffect, useState } from "react";
 import { Header } from "../components/Header";
-import { products } from "../../starting-code/data/products";
 import "./HomePage.css";
 
 export function HomePage() {
-  /*axios.get is similar to fetch but better, axios is a cleaner way to make requests to the backend and we use npm install axios@version*/
-  axios.get("http://localhost:3000/api/products").then((response) => {
-    console.log(response.data);
-  });
+  const [products, setProducts] = useState([]);
+
+  /*useEffect = lets us control when some code runs */
+  useEffect(() => {
+    /*axios.get is similar to fetch but better, axios is a cleaner way to make requests to the backend and we use npm install axios@version*/
+    axios.get("http://localhost:3000/api/products").then((response) => {
+      setProducts(response.data);
+    });
+  }, []);
+
   return (
     <>
       <title>Ecommerce Project</title>
