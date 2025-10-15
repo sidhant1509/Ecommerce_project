@@ -3,19 +3,14 @@ import { useEffect, useState } from "react";
 import { Header } from "../components/Header";
 import "./HomePage.css";
 
-export function HomePage() {
+export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
 
   /*useEffect = lets us control when some code runs */
   useEffect(() => {
     /*axios.get is similar to fetch but better, axios is a cleaner way to make requests to the backend and we use npm install axios@version*/
     axios.get("/api/products").then((response) => {
       setProducts(response.data);
-    });
-
-    axios.get("/api/cart-items").then((response) => {
-      setCart(response.data);
     });
   }, []);
 
